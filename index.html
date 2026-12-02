@@ -4,26 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <h1>Login</h1>
-  <form id="login-form">
-    <p>
-      <label>
-        Username
-        <input id="username" name="username" autocomplete="username" required>
-      </label>
-    </p>
-    <p>
-      <label>
-        Password
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-      </label>
-    </p>
-    <button type="submit">Login</button>
-  </form>
-  <p id="message" role="status"></p>
+<body class="login-page">
+  <div class="login-card">
+    <div class="logo">🔐</div>
+    <h1>Welcome Back</h1>
+    <form id="login-form">
+      <p>
+        <label>
+          Username
+          <input id="username" name="username" autocomplete="username" required>
+        </label>
+      </p>
+      <p>
+        <label>
+          Password
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+      </p>
+      <button type="submit">Login</button>
+    </form>
+    <p id="message" role="status"></p>
+  </div>
   <script src="js/auth.js"></script>
+   <script src="js/auth.js"></script>
   <script>
     const savedSession = getSession();
     if (savedSession) {
@@ -31,11 +36,7 @@
     }
 
     function openDashboard(role) {
-      if (role === "admin") {
-        window.location.href = "dashboard/admin-dashboard.html";
-      } else {
-        window.location.href = "dashboard/staff-dashboard.html";
-      }
+      window.location.href = getDashboardPath(role);
     }
 
     document.getElementById("login-form").addEventListener("submit", function (event) {
@@ -53,6 +54,6 @@
         message.textContent = "Invalid username or password.";
       }
     });
-  </script>
+  </script>  
 </body>
 </html>

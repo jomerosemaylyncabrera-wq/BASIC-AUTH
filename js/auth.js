@@ -1,13 +1,25 @@
-function login(username, password) {
-  let role;
+const USERS = [
+  { username: "admin",   password: "admin123",   role: "admin" },
+  { username: "manager", password: "manager123", role: "manager" },
+  { username: "staff",   password: "staff123",   role: "staff" }
+];
 
-  if (username === "admin" && password === "admin123") {
-    role = "admin";
-  } else {
+const DASHBOARDS = {
+  admin: "admin-dashboard.html",
+  manager: "manager-dashboard.html",
+  staff: "staff-dashboard.html"
+};
+
+function login(username, password) {
+  const user = USERS.find(function (u) {
+    return u.username === username && u.password === password;
+  });
+
+  if (!user) {
     return null;
   }
 
-  const session = { username: username, role: role };
+  const session = { username: user.username, role: user.role };
   sessionStorage.setItem("session", JSON.stringify(session));
   return session;
 }
@@ -20,26 +32,29 @@ function getSession() {
 
   try {
     const session = JSON.parse(savedSession);
-    if (session && session.role === "admin") {
+    if (session && DASHBOARDS[session.role]) {
       return session;
     }
   } catch {
-    // If the saved text isn't valid JSON, treat it as signed out.
   }
 
   return null;
 }
 
+function getDashboardPath(role) {
+  return "dashboard/" + DASHBOARDS[role];
+}
+
 function requireRole(role) {
   const session = getSession();
+
   if (!session) {
     window.location.href = "../index.html";
-  } else if (session.role !== role) {
-    if (session.role === "admin") {
-      window.location.href = "admin-dashboard.html";
-    } else {
-      return null;
-    }
+    return;
+  }
+
+  if (session.role !== role) {
+    window.location.href = DASHBOARDS[session.role];
   }
 }
 

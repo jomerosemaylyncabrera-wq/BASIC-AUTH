@@ -4,11 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Staff Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-  <p>Role: staff</p>
-  <h1>Welcome to the Staff Dashboard</h1>
-  <button id="logout" type="button">Logout</button>
+<body class="role-staff">
+  <header class="topbar">
+    <span class="brand">Dashboard</span>
+    <span class="badge">staff</span>
+    <button id="logout" type="button">Logout</button>
+  </header>
+
+  <main class="content">
+    <h1>Welcome to the Staff Dashboard</h1>
+    <p class="subtitle">Role: staff</p>
+
+    <section class="cards">
+      <div class="card"><h2>My Tasks</h2><p>See what's assigned to you.</p></div>
+      <div class="card"><h2>My Schedule</h2><p>Check your upcoming shifts.</p></div>
+      <div class="card"><h2>Submit a Request</h2><p>Send a request to your manager.</p></div>
+    </section>
+  </main>
+
   <script src="../js/auth.js"></script>
   <script>
     requireRole("staff");

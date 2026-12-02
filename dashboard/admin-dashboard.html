@@ -4,14 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-  <p>Role: admin</p>
-  <h1>Welcome to the Admin Dashboard</h1>
-  <button id="logout" type="button">Logout</button>
+<body class="role-admin">
+  <header class="topbar">
+    <span class="brand">📊 Dashboard</span>
+    <span class="badge">admin</span>
+    <button id="logout" type="button">Logout</button>
+  </header>
+
+  <main class="content">
+    <section class="hero">
+      <h1>Welcome, <span id="who"></span>!</h1>
+      <p>Role: admin. You have full access to the system.</p>
+    </section>
+
+    <section class="cards">
+      <div class="card"><div class="icon">👥</div><h2>Manage Users</h2><p>Add, edit, or remove accounts.</p></div>
+      <div class="card"><div class="icon">⚙️</div><h2>System Settings</h2><p>Configure the whole system.</p></div>
+      <div class="card"><div class="icon">📜</div><h2>Activity Logs</h2><p>See who did what and when.</p></div>
+    </section>
+  </main>
+
   <script src="../js/auth.js"></script>
   <script>
     requireRole("admin");
+    const session = getSession();
+    if (session) {
+      document.getElementById("who").textContent = session.username;
+    }
     document.getElementById("logout").addEventListener("click", logout);
   </script>
 </body>
